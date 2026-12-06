@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Core\Auth;
 use App\Core\Database;
 
 class HomeController
 {
     public function index(): void
     {
+        Auth::requireLogin();
+
         $stats = [
             'halls'         => Database::fetchValue('SELECT COUNT(*) FROM halls'),
             'books'         => Database::fetchValue('SELECT COUNT(*) FROM books'),
@@ -20,14 +23,20 @@ class HomeController
             ),
         ];
 
-        $halls = Database::fetchAll('SELECT code, name FROM halls ORDER BY id');
+        $halls = Database::fetchAll(
+            'SELECT h.id, h.code, h.name, COUNT(b.id) AS book_count
+             FROM halls h
+             LEFT JOIN books b ON b.hall_id = h.id
+             GROUP BY h.id, h.code, h.name
+             ORDER BY h.id'
+        );
 
         $recent = Database::fetchAll(
-            'SELECT b.id, b.title, b.author, h.code AS hall_code
+            'SELECT b.id, b.title, b.author, b.isbn, h.code AS hall_code
              FROM books b
              JOIN halls h ON h.id = b.hall_id
              ORDER BY b.id DESC
-             LIMIT 8'
+             LIMIT 6'
         );
 
         // Books that are out right now, earliest due date first (so overdue ones come on top)

@@ -8,10 +8,9 @@
 $title  = $title ?? (string) config('app.name');
 $active = $active ?? '';
 
-// Only letters, numbers and dashes, so a typo in the config can't point outside css/themes/
-$theme = preg_replace('/[^a-z0-9-]/', '', strtolower((string) config('app.theme', 'ocean')));
-
-$userName = $_SESSION['user']['name'] ?? 'Guest';
+$user     = $_SESSION['user'] ?? null;
+$userName = $user['name'] ?? 'Guest';
+$userRole = $user['role'] ?? 'viewer';
 $initial  = mb_strtoupper(mb_substr($userName, 0, 1));
 
 // key => [label, address, icon]
@@ -36,14 +35,7 @@ $nav = [
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($title) ?> · <?= e(config('app.name')) ?></title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('css/themes/' . $theme . '.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('css/app.css')) ?>">
+<?php view('partials/head', ['title' => $title]); ?>
 </head>
 <body>
 <?php view('partials/icons'); ?>
@@ -67,12 +59,13 @@ $nav = [
       <?php endforeach; ?>
     </nav>
 
-    <div class="nav-footer">
-      <a class="nav-link" href="<?= e(url('/logout')) ?>">
+    <form class="nav-footer" action="<?= e(url('/logout')) ?>" method="post">
+      <?= \App\Core\Csrf::field() ?>
+      <button class="nav-link nav-button" type="submit">
         <?= icon('logout') ?>
         Sign out
-      </a>
-    </div>
+      </button>
+    </form>
   </aside>
   <div class="sidebar-backdrop"></div>
 
@@ -85,11 +78,15 @@ $nav = [
       <form class="search" action="<?= e(url('/catalogue')) ?>" method="get" role="search">
         <?= icon('search') ?>
         <input type="search" name="q" placeholder="Search books or authors" aria-label="Search books or authors">
+        <kbd>/</kbd>
       </form>
 
       <div class="user-chip">
         <span class="avatar"><?= e($initial) ?></span>
-        <span class="user-name"><?= e($userName) ?></span>
+        <span class="user-meta">
+          <span class="user-name"><?= e($userName) ?></span>
+          <span class="user-role"><?= e($userRole === 'admin' ? 'Librarian' : 'Viewer') ?></span>
+        </span>
       </div>
     </header>
 

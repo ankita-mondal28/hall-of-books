@@ -44,6 +44,18 @@ function url(string $path = ''): string
 }
 
 /**
+ * Link to a file inside public/ with its last-changed time on the end, like css/app.css?v=1765000000.
+ * Browsers then fetch the new version as soon as the file changes instead of showing an old copy.
+ */
+function asset(string $path): string
+{
+    $file = ROOT_PATH . '/public/' . ltrim($path, '/');
+    $version = is_file($file) ? filemtime($file) : 0;
+
+    return url($path) . '?v=' . $version;
+}
+
+/**
  * Sends the browser to another page of the site and stops the script.
  */
 function redirect(string $path): never

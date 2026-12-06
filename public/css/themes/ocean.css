@@ -7,6 +7,7 @@
   --sky:     #D4F0FC;
   --light:   #89D6FB;
   --primary: #02A9F7;
+  --accent:  #0B7AB5;
   --deep:    #02577A;
   --ink:     #01303F;
   --muted:   #3D6577;
@@ -15,6 +16,7 @@
   --surface:        rgba(255, 255, 255, 0.58);
   --surface-strong: rgba(255, 255, 255, 0.86);
   --border:         rgba(255, 255, 255, 0.75);
+  --line:           rgba(2, 87, 122, 0.14);
   --shadow:         0 8px 28px rgba(2, 87, 122, 0.12);
 
   /* Status colours */
@@ -22,16 +24,18 @@
   --warn:   #7a5700;
   --danger: #b02a2a;
 
-  /* Book cover colour for each hall (white text sits on top, so keep them fairly dark) */
+  /* Colour of each hall (white text sits on top, so keep them fairly dark) */
   --cover-fic: #02577A;
   --cover-sci: #0B7AB5;
   --cover-his: #01303F;
   --cover-ind: #17808F;
   --cover-kid: #4B5FBF;
 
-  /* Type */
-  --font-heading: 'Fraunces', Georgia, serif;
-  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Type: an editorial serif for headings, a clean sans for the interface,
+     and a mono for catalogue details like shelf codes. */
+  --font-heading: 'Instrument Serif', Georgia, serif;
+  --font-body:    'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'DM Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --radius: 16px;
 }

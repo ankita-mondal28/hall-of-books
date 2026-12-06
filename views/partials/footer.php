@@ -2,6 +2,6 @@
   </div>
 </div>
 
-<script src="<?= e(url('js/app.js')) ?>"></script>
+<script src="<?= e(asset('js/app.js')) ?>"></script>
 </body>
 </html>
